@@ -1,0 +1,240 @@
+:root {
+  /* Cores Principais */
+  --bg-primary: #1B2A3E;
+  --brand-primary: #22364E;
+  --brand-hover: #162436;
+  --accent-link: #1D63B8;
+
+  /* Superfícies e Bordas */
+  --surface-card: #FFFFFF;
+  --border-input: #D9D9D9;
+  --border-focus: #1D63B8;
+
+  /* Tipografia */
+  --text-heading: #22364E;
+  --text-label: #333333;
+  --text-placeholder: #8C8C8C;
+  --text-on-dark: #FFFFFF;
+
+  /* Sombras */
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Base da Página */
+body.kyvora-body {
+  background-color: var(--bg-primary);
+  color: var(--text-label);
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.kyvora-navbar {
+  background-color: var(--brand-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.kyvora-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background-color: var(--accent-link);
+  color: var(--text-on-dark);
+  font-weight: 700;
+}
+
+.kyvora-badge-user {
+  background-color: var(--accent-link);
+  color: var(--text-on-dark);
+  font-weight: 500;
+  padding: 0.45em 0.75em;
+}
+
+/* Títulos sobre fundo escuro */
+.kyvora-page-title {
+  color: var(--text-on-dark);
+  font-weight: 600;
+}
+
+.kyvora-page-subtitle {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+}
+
+/* Cards de Superfície e KPIs */
+.kyvora-surface-card,
+.kyvora-kpi-card {
+  background-color: var(--surface-card);
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.kyvora-kpi-card {
+  border-left: 5px solid var(--brand-primary);
+}
+
+.kyvora-kpi-card.kyvora-kpi-ok {
+  border-left-color: #198754;
+}
+
+.kyvora-kpi-card.kyvora-kpi-warn {
+  border-left-color: #ffc107;
+}
+
+.kyvora-kpi-card.kyvora-kpi-danger {
+  border-left-color: #dc3545;
+}
+
+.kyvora-kpi-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-placeholder);
+  letter-spacing: 0.03em;
+}
+
+.kyvora-kpi-value {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+/* Formulários e Inputs */
+.kyvora-label {
+  color: var(--text-label);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.kyvora-input {
+  border: 1px solid var(--border-input);
+  color: var(--text-label);
+  border-radius: 6px;
+}
+
+.kyvora-input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.kyvora-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 0.2rem rgba(29, 99, 184, 0.2);
+}
+
+/* Botões */
+.kyvora-btn-primary {
+  background-color: var(--accent-link);
+  border-color: var(--accent-link);
+  color: var(--text-on-dark);
+  font-weight: 500;
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+}
+
+.kyvora-btn-primary:hover,
+.kyvora-btn-primary:focus {
+  background-color: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: var(--text-on-dark);
+}
+
+.kyvora-btn-clear {
+  border-color: var(--border-input);
+  color: var(--text-label);
+}
+
+.kyvora-btn-clear:hover {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-dark);
+}
+
+.kyvora-link-action {
+  color: var(--accent-link);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--accent-link);
+  background-color: transparent;
+}
+
+.kyvora-link-action:hover {
+  background-color: var(--accent-link);
+  color: var(--text-on-dark);
+}
+
+/* Tabela Responsiva */
+.kyvora-table thead th {
+  background-color: var(--brand-primary);
+  color: var(--text-on-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: none;
+  padding: 0.9rem 0.75rem;
+  white-space: nowrap;
+}
+
+.kyvora-table tbody td {
+  color: var(--text-label);
+  border-bottom: 1px solid var(--border-input);
+  padding: 0.9rem 0.75rem;
+  font-size: 0.92rem;
+}
+
+.kyvora-patrimonio {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.kyvora-hardware-sub {
+  color: var(--text-placeholder);
+  font-size: 0.8rem;
+}
+
+/* Badges de Aptidão Técnica */
+.badge-aptidao {
+  background-color: rgba(29, 99, 184, 0.12);
+  color: var(--accent-link);
+  border: 1px solid rgba(29, 99, 184, 0.3);
+  font-weight: 600;
+  font-size: 0.78rem;
+  margin-right: 4px;
+  margin-bottom: 2px;
+  display: inline-block;
+}
+
+/* Telemetria */
+.telemetry-pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Estado Vazio */
+.kyvora-empty-title {
+  color: var(--text-heading);
+}
+
+/* Modal */
+.kyvora-modal {
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.kyvora-modal-header {
+  background-color: var(--brand-primary);
+  color: var(--text-on-dark);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.kyvora-ia-box {
+  background-color: #F4F7FB;
+  border-left: 4px solid var(--accent-link);
+  border-radius: 6px;
+  padding: 1rem;
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyvora — Lista de Ativos</title>
+  <!-- Bootstrap v5.0.2 CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Estilos Kyvora -->
+  <link rel="stylesheet" href="css/kyvora-ativos-css.css">
+</head>
+<body class="kyvora-body">
+
+  <!-- Barra de Navegação Superior -->
+  <nav class="navbar navbar-expand-lg navbar-dark kyvora-navbar shadow-sm">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="menugestor.html">
+        <span class="kyvora-logo-mark me-2">K</span>
+        <span>KYVORA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarKyvora" aria-controls="navbarKyvora" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarKyvora">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="menugestor.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="lista-de-ativos.html">Lista de Ativos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Manutenções</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Diagnóstico IA</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center text-white">
+          <span class="small me-3 opacity-75">Unidade Educacional: Campus Centro</span>
+          <span class="badge kyvora-badge-user">Gestor</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="container-fluid px-4 py-4">
+    <!-- Cabeçalho da Página -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+      <div>
+        <h1 class="h3 mb-1 kyvora-page-title">Inventário e Monitoramento de Ativos</h1>
+        <p class="mb-0 kyvora-page-subtitle">Acompanhamento de patrimônios, telemetria preventiva e capacidade técnica por perfil de curso.</p>
+      </div>
+      <div class="mt-3 mt-md-0">
+        <button type="button" class="btn kyvora-btn-primary" id="btnNovoAtivo">
+          + Cadastrar Patrimônio
+        </button>
+      </div>
+    </div>
+
+    <!-- Indicadores Rápidos (KPIs) -->
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card kyvora-kpi-card h-100">
+          <div class="card-body">
+            <span class="kyvora-kpi-label">Total de Ativos</span>
+            <h2 class="h3 mb-0 mt-1 kyvora-kpi-value" id="kpiTotal">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card kyvora-kpi-card kyvora-kpi-ok h-100">
+          <div class="card-body">
+            <span class="kyvora-kpi-label">Operantes</span>
+            <h2 class="h3 mb-0 mt-1 text-success" id="kpiOperantes">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card kyvora-kpi-card kyvora-kpi-warn h-100">
+          <div class="card-body">
+            <span class="kyvora-kpi-label">Alerta Preditivo (IA)</span>
+            <h2 class="h3 mb-0 mt-1 text-warning" id="kpiAlerta">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card kyvora-kpi-card kyvora-kpi-danger h-100">
+          <div class="card-body">
+            <span class="kyvora-kpi-label">Não Operantes</span>
+            <h2 class="h3 mb-0 mt-1 text-danger" id="kpiInoperantes">0</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Principal: Filtros e Tabela -->
+    <div class="card kyvora-surface-card">
+      <div class="card-body p-4">
+
+        <!-- Barra de Pesquisa e Dropdowns de Filtro -->
+        <div class="row g-3 mb-4 align-items-end">
+          <div class="col-12 col-lg-4">
+            <label for="inputBusca" class="form-label kyvora-label">Pesquisar Ativo</label>
+            <input type="text" class="form-control kyvora-input" id="inputBusca" placeholder="Patrimônio, hostname, laboratório ou hardware...">
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <label for="filtroStatus" class="form-label kyvora-label">Status Operacional</label>
+            <select class="form-select kyvora-input" id="filtroStatus">
+              <option value="todos" selected>Todos os status</option>
+              <option value="Operante">Operante</option>
+              <option value="Alerta Preventivo">Alerta Preventivo (IA)</option>
+              <option value="Não Operante">Não Operante</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <label for="filtroCapacidade" class="form-label kyvora-label">Aptidão / Perfil de Uso</label>
+            <select class="form-select kyvora-input" id="filtroCapacidade">
+              <option value="todos" selected>Todos os perfis</option>
+              <option value="Design Gráfico">Design Gráfico</option>
+              <option value="Desenvolvimento de Software">Desenvolvimento de Software</option>
+              <option value="Uso Administrativo">Uso Administrativo / Básico</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-lg-2 d-grid">
+            <button type="button" class="btn btn-outline-secondary kyvora-btn-clear" id="btnLimparFiltros">
+              Limpar Filtros
+            </button>
+          </div>
+        </div>
+
+        <!-- Contador de Resultados -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="small text-muted" id="contadorResultados">Exibindo 0 ativos</span>
+          <span class="small text-muted">Telemetria atualizada em tempo real</span>
+        </div>
+
+        <!-- Tabela Responsiva -->
+        <div class="table-responsive">
+          <table class="table table-hover align-middle kyvora-table mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Patrimônio / Equipamento</th>
+                <th scope="col">Localização</th>
+                <th scope="col">Status</th>
+                <th scope="col">Telemetria (CPU / Temp / Disco)</th>
+                <th scope="col">Aptidão Técnica</th>
+                <th scope="col">Última Manutenção</th>
+                <th scope="col" class="text-end">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaAtivosBody">
+              <!-- Preenchido via js/script.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Estado Vazio (Quando nenhum filtro corresponde) -->
+        <div id="estadoVazio" class="text-center py-5 d-none">
+          <p class="mb-2 fw-bold kyvora-empty-title">Nenhum ativo encontrado com os filtros aplicados.</p>
+          <p class="text-muted small mb-0">Tente ajustar os termos de busca ou limpar os filtros selecionados.</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de Detalhes e Diagnóstico IA (Bootstrap 5.0.2) -->
+  <div class="modal fade" id="modalDetalhesAtivo" tabindex="-1" aria-labelledby="modalDetalhesLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content kyvora-modal">
+        <div class="modal-header kyvora-modal-header">
+          <h5 class="modal-title" id="modalDetalhesLabel">Diagnóstico do Ativo</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-4" id="modalDetalhesBody">
+          <!-- Conteúdo dinâmico via js/script.js -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap v5.0.2 Bundle JS -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- Script Kyvora -->
+  <script src="js/kyvora-ativos-js.js"></script>
+</body>
+</html>
